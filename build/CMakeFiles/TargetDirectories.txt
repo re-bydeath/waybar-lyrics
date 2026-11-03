@@ -1,0 +1,3 @@
+/home/nakitsura/waybar_lyrics/build/CMakeFiles/process_lyrics.dir
+/home/nakitsura/waybar_lyrics/build/CMakeFiles/edit_cache.dir
+/home/nakitsura/waybar_lyrics/build/CMakeFiles/rebuild_cache.dir

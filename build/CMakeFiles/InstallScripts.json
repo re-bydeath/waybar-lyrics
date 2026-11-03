@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/nakitsura/waybar_lyrics/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
