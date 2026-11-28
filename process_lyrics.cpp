@@ -8,6 +8,7 @@
 #include<sdbus-c++/sdbus-c++.h>
 
 
+
 struct lyricline{
     long long time;
     std::string line;
@@ -32,7 +33,9 @@ void LyricsExtracter(std::vector<lyricline> & database){
         database.push_back(l);
     } 
 }
+void dbusListener(){
 
+}
 void LyricsPrinter(std::vector<lyricline> & database){
 
     int current_time = 0;
@@ -53,14 +56,16 @@ void LyricsPrinter(std::vector<lyricline> & database){
 
 int main()
 {
-    // std::thread listen(listener);
+    
     // std::fstream lyrics("lyrics/hikarunara.lrc", std::ios::in);
     std::vector<lyricline> database;
+    
     LyricsExtracter(database);
-    LyricsPrinter(database);
-
+    std::thread printer(LyricsPrinter,std::ref(database));
+    std::thread listener(dbusListener);
     
 
-
+    printer.join();
+    listener.join();
     return 0;
 }
