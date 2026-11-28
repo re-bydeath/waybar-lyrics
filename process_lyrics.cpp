@@ -5,6 +5,7 @@
 #include<thread>
 #include<chrono>
 #include<cstdlib>
+#include<sdbus-c++/sdbus-c++.h>
 
 
 struct lyricline{
@@ -12,11 +13,8 @@ struct lyricline{
     std::string line;
 };
 
-int main()
-{
-    // std::fstream lyrics("lyrics/hikarunara.lrc", std::ios::in);
+void LyricsExtracter(std::vector<lyricline> & database){
     FILE* pipe = popen("kakasi -i utf8 -Ha -Ka -Ja < ~/waybar_lyrics/lyrics/bibbidiba.lrc ","r");
-    std::vector<lyricline> database;
     std::string line;
     char buffer[256];
 
@@ -33,6 +31,9 @@ int main()
         l.line = line.substr(10);
         database.push_back(l);
     } 
+}
+
+void LyricsPrinter(std::vector<lyricline> & database){
 
     int current_time = 0;
     int previous_time = 0;
@@ -47,6 +48,18 @@ int main()
 
         
     }
+}
+
+
+int main()
+{
+    // std::thread listen(listener);
+    // std::fstream lyrics("lyrics/hikarunara.lrc", std::ios::in);
+    std::vector<lyricline> database;
+    LyricsExtracter(database);
+    LyricsPrinter(database);
+
+    
 
 
     return 0;
