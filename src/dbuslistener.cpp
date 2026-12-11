@@ -1,9 +1,5 @@
-#include<iostream>
-#include<thread>
-#include<sdbus-c++/sdbus-c++.h>
-#include<chrono>
-#include<unistd.h>
 
+#include<src/headers/dbuslistener.h>
 
 void printer(const std::string & str, const std::map<std::string,sdbus::Variant>& mp, const std::vector<std::string> &invalid ){
     std::cout << "signal received " << std::endl;
@@ -21,7 +17,7 @@ void printer(const std::string & str, const std::map<std::string,sdbus::Variant>
 
 }
 
-int main(){
+void connection(){
 
     
     auto connection = sdbus::createSessionBusConnection();
@@ -47,5 +43,4 @@ int main(){
 
     connection->enterEventLoop();
 
-    return 0;
 }

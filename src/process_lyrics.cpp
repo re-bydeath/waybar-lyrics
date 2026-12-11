@@ -1,18 +1,4 @@
-#include<iostream>
-#include<string>
-#include<fstream>
-#include<vector>
-#include<thread>
-#include<chrono>
-#include<cstdlib>
-#include<sdbus-c++/sdbus-c++.h>
-
-
-
-struct lyricline{
-    long long time;
-    std::string line;
-};
+#include<src/headers/process_lyrics.h>
 
 void LyricsExtracter(std::vector<lyricline> & database){
     FILE* pipe = popen("kakasi -i utf8 -Ha -Ka -Ja < ~/waybar_lyrics/lyrics/bibbidiba.lrc ","r");
@@ -33,9 +19,7 @@ void LyricsExtracter(std::vector<lyricline> & database){
         database.push_back(l);
     } 
 }
-void dbusListener(){
 
-}
 void LyricsPrinter(std::vector<lyricline> & database){
 
     int current_time = 0;
@@ -54,18 +38,16 @@ void LyricsPrinter(std::vector<lyricline> & database){
 }
 
 
-int main()
-{
+// int main()
+// {
     
-    // std::fstream lyrics("lyrics/hikarunara.lrc", std::ios::in);
-    std::vector<lyricline> database;
+//     // std::fstream lyrics("lyrics/hikarunara.lrc", std::ios::in);
+//     std::vector<lyricline> database;
     
-    LyricsExtracter(database);
-    std::thread printer(LyricsPrinter,std::ref(database));
-    std::thread listener(dbusListener);
+//     LyricsExtracter(database);
+//     std::thread printer(LyricsPrinter,std::ref(database));
     
 
-    printer.join();
-    listener.join();
-    return 0;
-}
+//     printer.join();
+//     return 0;
+// }
